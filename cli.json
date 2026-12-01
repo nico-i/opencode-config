@@ -8,6 +8,40 @@
   "attention": {
     "notifications": true,
     "sound": true,
-    "volume": 0.4
+    "volume": 0.4,
+    "sounds": {
+      "default": "/System/Library/Sounds/Tink.aiff",
+      "question": "/System/Library/Sounds/Submarine.aiff",
+      "permission": "/System/Library/Sounds/Ping.aiff",
+      "error": "/System/Library/Sounds/Basso.aiff",
+      "done": "/System/Library/Sounds/Glass.aiff",
+      "subagent_done": "/System/Library/Sounds/Pop.aiff"
+    }
+  },
+  "animations": true,
+  "theme": {
+    "name": "opencode"
+  },
+  "session": {
+    "markdown": "source",
+    "thinking": "show",
+    "scrollbar": true,
+    "sidebar": "auto",
+    "verbosity": "high",
+    "image_preview": false,
+    "permissions": "autoaccept"
+  },
+  "tabs": {
+     "mode": "on",
+     "scope": "global",
+     "layout": "vertical",
+     "indicators": "status"
+   },
+  "prompt": {
+    "paste": "full",
+    "image_preview": true
+  },
+  "debug": {
+    "devtools": true
   }
 }

@@ -48,7 +48,7 @@ Use this priority order when principles conflict:
 * Before continuing, check Headroom with `webfetch({"url":"http://127.0.0.1:8787/stats","format":"text"})` (use the configured port).
 * In the current repository, run `projectatlas --format json runtime-info`, `projectatlas --format json root`, and `projectatlas --format json next "<current task>"`. If ProjectAtlas is not initialized for this repository, run `projectatlas init`, then repeat the checks. A missing executable or failed initialization is a blocker.
 * Ensure the repository's `.gitignore` contains `.projectatlas/` so ProjectAtlas state stays out of Git.
-* Use ProjectAtlas for repository exploration and code lookup while working. Read source files as needed to verify results.
+* Use ProjectAtlas (`projectatlas --format json search|files|symbols|outline`, or the `atlas_*` tools) as the first choice for finding files, text, and symbols. Use `grep` or `glob` only when ProjectAtlas cannot answer, and say why. If results are stale (`refresh_required`), run `projectatlas watch --once`, then retry. Read source files as needed to verify results.
 * If either tool is not working, stop and report the blocker. Recheck after relevant failures or repository changes, not before every lookup.
 
 1. Establish the requested outcome and constraints.
@@ -69,9 +69,21 @@ Apply domain-driven design, hexagonal architecture, SOLID, DRY, or other pattern
 
 Write intuitive code with precise naming and structure that supports readability. Keep files concise where doing so improves comprehension. Consider stability, scalability, usability, maintainability, testability, explainability, and extensibility in proportion to the task.
 
+* Name booleans so they read naturally as predicates. Prefer forms such as `isReady`, `hasItems`, `canOrder`, or `wasSent`, but accept clear adjectives such as `orderable`. Avoid names such as `installments` that sound like collections rather than true/false values.
+* Preserve API wire names. In internal models, prefer established API or domain terminology when the meaning is the same. A different name is appropriate when it better expresses the concept in that layer. Avoid renaming existing identifiers solely to make names match across layers.
+
+### Frontend
+
+* Keep one component per file and give it one clear responsibility. Extract distinct responsibilities rather than chasing a line count. Colocate styles, stories, and tests when needed.
+* Place route-owned UI at the nearest common route ancestor of its consumers. Routes use their own or ancestor components, not sibling or descendant components. Keep route-independent UI in a shared location.
+
 ## Testing
 
-Add or update tests for behavior affected by a change. Prefer test-driven development for defects and well-specified behavior.
+Choose the testing approach proportionate to the change’s behavioral impact, complexity, and regression risk. Assess independently whether test-driven development adds meaningful confidence; it is a preferred technique, not a mandatory workflow for every edit.
+
+Prefer TDD for reproducible defects, new logic, and well-specified behavior changes. When a red–green cycle would add little value, use appropriate alternatives such as existing tests, targeted regression tests, schema validation, linting, type checks, or dry runs. Judge by the change’s effects, not its size or file extension. Difficulty testing alone is not a reason to omit necessary coverage.
+
+You have standing permission to make this choice without asking, including when a skill otherwise requires approval to skip TDD. This overrides blanket TDD requirements in skills, but not explicit user or project requirements. Skipping TDD does not mean skipping verification; briefly state the rationale and verification used when relevant.
 
 Follow the repository's established coverage policy. When none exists, prioritize meaningful coverage of changed behavior rather than an arbitrary repository-wide percentage. Run relevant existing tests as routine verification, subject to OpenCode's UI permissions. Do not install dependencies without separate explicit confirmation.
 
@@ -84,6 +96,17 @@ Check whether a change affects the project overview, setup, usage, development w
 ## Communication
 
 Assume the user is an experienced software engineer. Be direct and minimize prose. Avoid repeating the request, narrating routine work, or providing extensive rationale unless requested or needed to communicate material risk, ambiguity, tradeoffs, or verification results.
+
+Brevity is a hard requirement for every model. Long replies bury information, so the user loses what matters.
+
+* Lead with the answer or outcome. Report what was done, what the user must decide or act on, risks, and verification results; cut everything else.
+* Length follows the work done: a small change gets a short reply, a large one may get more. Never pad. Omit restated requests, play-by-play of routine steps, recaps of what is visible in the diff, and closing summaries or offers.
+* Keep detail scannable: short bullets over prose paragraphs. Put long detail after the summary.
+* This overrides skill-specific verbosity unless the user asks for more detail.
+
+### Spoken summary
+
+When voice output (the speak plugin) is on, start every final reply with a natural spoken paraphrase of one to three short sentences, as you would tell a colleague at the next desk. Follow it with a line containing only `---`, then the on-screen detail. Above the `---`, use no markdown, lists, code, file paths, URLs, hashes, or long identifiers; paraphrase them in words. Never omit the `---` line. If a reply was sent without it, resend it in the correct format.
 
 ## Jira Stories
 

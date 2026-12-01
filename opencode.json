@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "github-copilot/claude-sonnet-5.5",
+  "model": "anthropic/claude-sonnet-5-5",
   "compaction": {
     "auto": true,
     "buffer": 12000
@@ -197,12 +197,202 @@
     },
     {
       "action": "shell",
-      "resource": "git branch *",
+      "resource": "git diff-files *",
       "effect": "allow"
     },
     {
       "action": "shell",
-      "resource": "git remote *",
+      "resource": "git diff-index *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rev-list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-tree *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-remote *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git show-ref *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git for-each-ref *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git merge-base *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git blame *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git shortlog *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git describe *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git count-objects *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch --show-current",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -a",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -r",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -v",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -vv",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote -v",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote get-url *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag -l *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config get *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config --get *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config --get-all *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config --get-regexp *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git config --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git reflog show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git help *",
       "effect": "allow"
     },
     {
@@ -397,16 +587,6 @@
     },
     {
       "action": "shell",
-      "resource": "python3 *",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "python *",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
       "resource": "ruby *",
       "effect": "deny"
     },
@@ -534,22 +714,17 @@
   "agents": {
     "build": {
       "mode": "primary",
-      "model": "github-copilot/claude-sonnet-5.5",
-      "variant": "low"
+      "model": "anthropic/claude-sonnet-5-5"
     },
     "plan": {
       "mode": "primary",
-      "model": "github-copilot/claude-sonnet-5.5",
-      "variant": "low"
-    },
-    "title": {
-      "model": "github-copilot/gpt-6.1-mini",
-      "variant": "low"
+      "model": "anthropic/claude-sonnet-5-5"
     }
   },
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "/Users/nico/.config/opencode/plugins/headroom-copilot"
+    "/Users/nico/.config/opencode/plugins/headroom-copilot",
+    "opencode-dcp"
   ],
   "mcp": {
     "servers": {
@@ -568,6 +743,14 @@
       "congstar-backstage": {
         "type": "remote",
         "url": "https://backstage.itg-wirk.narf.tech/api/mcp-actions/v1"
+      },
+      "congstar-sonarqube": {
+        "type": "remote",
+        "url": "https://sonar.itg-wirk.narf.tech/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:SONARQUBE_TOKEN}"
+        }
       }
     }
   },
@@ -577,6 +760,21 @@
       "name": "Headroom Proxy",
       "options": {
         "baseURL": "http://127.0.0.1:8787/v1"
+      }
+    },
+    "openai": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8788/w/opencode/openai/v1"
+      }
+    },
+    "anthropic": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8788/w/opencode/anthropic/v1"
+      }
+    },
+    "opencode-go": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8788/w/opencode/compat/opencode-go/v1"
       }
     }
   }
