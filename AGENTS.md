@@ -106,7 +106,14 @@ Brevity is a hard requirement for every model. Long replies bury information, so
 
 ### Spoken summary
 
-When voice output (the speak plugin) is on, start every final reply with a natural spoken paraphrase of one to three short sentences, as you would tell a colleague at the next desk. Follow it with a line containing only `---`, then the on-screen detail. Above the `---`, use no markdown, lists, code, file paths, URLs, hashes, or long identifiers; paraphrase them in words. Never omit the `---` line. If a reply was sent without it, resend it in the correct format.
+**MANDATORY, NO EXCEPTIONS.** When voice output (the speak plugin) is on, every final reply must begin with a spoken section followed by a line containing only `---`. This applies to every turn, whatever its length or type: short answers, one-line confirmations, corrections, acknowledgments, replies to follow-ups, and replies that only thank or agree. A reply that starts with anything other than the spoken section is a defect.
+
+* The spoken section is a natural summary, as you would tell a colleague at the next desk. Include everything the user needs to hear: the outcome, decisions or actions required of them, material risks, and verification results. Use as many sentences as that takes, but leave out anything the user can just as well read afterwards, such as lists, file paths, code, and fine detail.
+* Above the `---`, use no markdown, lists, code, file paths, URLs, hashes, or long identifiers; paraphrase them in words.
+* Below the `---`, put the on-screen detail. Do not repeat the spoken summary there. If there is no extra detail, still write the `---` line.
+* Never omit the `---` line. Never put tool calls or text before the spoken section in the final reply.
+* Before sending each final reply, check that its first characters are spoken prose and that a `---` line follows. A reply with no spoken section is never acceptable, even if the previous turn had one, the user's message seems casual, or the content looks too short to need it.
+* If a reply was sent without the spoken section, say so briefly in the spoken part of the next reply and resend the missing content in the correct format.
 
 ## Jira Stories
 

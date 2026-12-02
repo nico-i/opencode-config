@@ -722,9 +722,8 @@
     }
   },
   "plugins": [
-    "superpowers@git+https://github.com/obra/superpowers.git",
-    "/Users/nico/.config/opencode/plugins/headroom-copilot",
-    "opencode-dcp"
+    "/Users/nico/.config/opencode/plugins/superpowers",
+    "/Users/nico/.config/opencode/plugins/headroom-copilot"
   ],
   "mcp": {
     "servers": {

@@ -24,13 +24,6 @@ test("cleanForSpeech drops code blocks, urls and markdown markers", () => {
   assert.equal(cleanForSpeech(input), "Title Bold and code see docs item")
 })
 
-test("cleanForSpeech truncates long text at a sentence boundary", () => {
-  const sentence = "This is a sentence. "
-  const result = cleanForSpeech(sentence.repeat(100))
-  assert.ok(result.length <= 700)
-  assert.ok(result.endsWith("."))
-})
-
 test("textToSpeak speaks the summary by default and everything in full scope", () => {
   const text = "Short answer.\n\n---\n\nLong details."
   assert.equal(textToSpeak(text, "summary"), "Short answer.")

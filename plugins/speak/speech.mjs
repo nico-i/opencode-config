@@ -1,9 +1,8 @@
-const MAX_CHARS = 700
-
 export const SPOKEN_STYLE_INSTRUCTIONS = [
   "Voice output is on: everything in your final reply of each turn above the first line that contains only '---' is read aloud by text-to-speech.",
-  "Every final reply must start with a natural spoken paraphrase of one to three short sentences, as you would tell a colleague at the next desk, followed by a line containing only '---'.",
-  "Lead with the answer or outcome, use plain conversational words, and leave out anything the user can read on screen.",
+  "Every final reply must start with a natural spoken summary, as you would tell a colleague at the next desk, followed by a line containing only '---'.",
+  "Include everything the user needs to hear: the outcome, decisions or actions required of them, material risks, and verification results. Use as many sentences as that takes, but leave out anything the user can just as well read afterwards.",
+  "Use plain conversational words.",
   "Above the '---' line never use markdown, lists, tables, code, file paths, URLs, hashes or long identifiers; paraphrase them in words instead, for example 'the mapper file'.",
   "Put necessary detail below the '---' line; it is shown on screen but not spoken.",
   "Never omit the '---' line, do not repeat the summary in the details, and do not announce that something is being read aloud.",
@@ -29,14 +28,7 @@ export function cleanForSpeech(text) {
     .replace(/[*_~|]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-  return truncateAtSentence(cleaned, MAX_CHARS)
-}
-
-function truncateAtSentence(text, max) {
-  if (text.length <= max) return text
-  const head = text.slice(0, max)
-  const lastEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "))
-  return lastEnd > max / 2 ? head.slice(0, lastEnd + 1) : head
+  return cleaned
 }
 
 const GERMAN_WORDS = new Set([
